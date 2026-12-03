@@ -36,7 +36,7 @@ a{color:var(--acc)}
 <div class="card" id="root">Loading…</div>
 <script>
 // ---- CONFIG: paste your free Kite Publisher api_key here (or pass k= in the hash) ----
-var EMBEDDED_API_KEY = "__KITE_PUBLISHER_API_KEY__";
+var EMBEDDED_API_KEY = "0ohi6johy5uf32sn";  // public Kite Publisher key (safe to embed)
 var KITE_BASKET_URL = "https://kite.zerodha.com/connect/basket";
 
 function parseHash(){
@@ -56,8 +56,18 @@ function fail(msg){
     '<div class="disc">This page expects an order in the link, e.g. <code>#sym=HEROMOTOCO&tt=BUY&qty=1&price=5450</code>.</div>';
 }
 
+function waiting(){
+  document.getElementById("root").innerHTML =
+    '<h1>Ready for your next ticket</h1>'+
+    '<div class="sub">This screen opens your buy/sell order pre-filled on Kite.</div>'+
+    '<div class="disc">Open it from the 🟢 <b>Open in Kite</b> button in your Telegram ticket. '+
+    'There is nothing to do here until a ticket arrives — nothing is placed automatically.</div>';
+}
+
 function render(){
   var q = parseHash();
+  // Bare homepage (no order in the link): show a calm waiting card, not an error.
+  if(!q.sym && !q.tt && !q.qty && !q.price) return waiting();
   var key = q.k || EMBEDDED_API_KEY;
   var sym = (q.sym||"").toUpperCase().trim();
   var tt  = (q.tt||"").toUpperCase().trim();
